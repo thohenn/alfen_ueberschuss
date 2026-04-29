@@ -41,7 +41,7 @@ Based on the surplus, it adjusts the wallbox charging parameters:
 
 ## Installation
 
-1. Import `flows (1).json` into your Node-RED instance
+1. Import `ueberschuss.json` into your Node-RED instance
 2. Configure the Home Assistant server connection (node ID: `ba598030.2de82`)
 3. Verify sensor entity IDs match your Home Assistant setup
 4. Deploy the flow
