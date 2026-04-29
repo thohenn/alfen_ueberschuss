@@ -1,0 +1,925 @@
+[
+    {
+        "id": "46c62b3f0c6015d5",
+        "type": "tab",
+        "label": "Ueberschussladen",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a6c24c0216355ecd",
+        "type": "api-current-state",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "server": "ba598030.2de82",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "entity_id": "sensor.alfen_modbus_car_connected",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "wallbox",
+                "valueType": "str"
+            }
+        ],
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "override_topic": false,
+        "state_location": "payload",
+        "override_payload": "msg",
+        "entity_location": "data",
+        "override_data": "msg",
+        "x": 450,
+        "y": 400,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "af705a5a07e67344",
+        "type": "inject",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 90,
+        "y": 380,
+        "wires": [
+            [
+                "e5e5a23276219248",
+                "fd6ed4a857c3bd42",
+                "f24d4cfe97f65efe",
+                "a6c24c0216355ecd",
+                "20f396579b61322e",
+                "6be49a27cdbb7b12",
+                "ed7d39a3d8f653aa",
+                "d48c439a69ccb8dd",
+                "fcbe2ddce8c940e7",
+                "a7450b46c40b0317"
+            ]
+        ]
+    },
+    {
+        "id": "20f396579b61322e",
+        "type": "api-current-state",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "server": "ba598030.2de82",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "entity_id": "sensor.pv_power",
+        "state_type": "num",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "pv_power",
+                "valueType": "str"
+            }
+        ],
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "override_topic": false,
+        "state_location": "payload",
+        "override_payload": "msg",
+        "entity_location": "data",
+        "override_data": "msg",
+        "x": 390,
+        "y": 460,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "6be49a27cdbb7b12",
+        "type": "api-current-state",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "server": "ba598030.2de82",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "entity_id": "sensor.house_consumption",
+        "state_type": "num",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "house_consumption",
+                "valueType": "str"
+            }
+        ],
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "override_topic": false,
+        "state_location": "payload",
+        "override_payload": "msg",
+        "entity_location": "data",
+        "override_data": "msg",
+        "x": 420,
+        "y": 520,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "c095262f1e7a1807",
+        "type": "api-call-service",
+        "z": "46c62b3f0c6015d5",
+        "name": "Set Max_Station_Current",
+        "server": "ba598030.2de82",
+        "version": 7,
+        "debugenabled": false,
+        "action": "number.set_value",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "number.alfen_modbus_max_current_limit_s1"
+        ],
+        "labelId": [],
+        "data": "{ \"value\": msg.current }",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": true,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": false,
+        "domain": "number",
+        "service": "set_value",
+        "x": 1350,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f24d4cfe97f65efe",
+        "type": "api-current-state",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "server": "ba598030.2de82",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "entity_id": "timer.pauseueberschussladen",
+        "state_type": "str",
+        "blockInputOverrides": false,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "pauseueberschussladen",
+                "valueType": "str"
+            }
+        ],
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "override_topic": false,
+        "state_location": "payload",
+        "override_payload": "msg",
+        "entity_location": "data",
+        "override_data": "msg",
+        "x": 430,
+        "y": 340,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "fd6ed4a857c3bd42",
+        "type": "api-current-state",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "server": "ba598030.2de82",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "entity_id": "number.alfen_modbus_max_current_limit_s1",
+        "state_type": "num",
+        "blockInputOverrides": true,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "wallbox_max_station_current",
+                "valueType": "str"
+            }
+        ],
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "override_topic": false,
+        "state_location": "payload",
+        "override_payload": "msg",
+        "entity_location": "data",
+        "override_data": "msg",
+        "x": 480,
+        "y": 280,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "e5e5a23276219248",
+        "type": "api-current-state",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "server": "ba598030.2de82",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "entity_id": "sensor.energy_production_today",
+        "state_type": "str",
+        "blockInputOverrides": true,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "energy_production_today",
+                "valueType": "str"
+            }
+        ],
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "override_topic": false,
+        "state_location": "payload",
+        "override_payload": "msg",
+        "entity_location": "data",
+        "override_data": "msg",
+        "x": 440,
+        "y": 220,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "c0aa824314bb9762",
+        "type": "function",
+        "z": "46c62b3f0c6015d5",
+        "name": "calculate_current",
+        "func": "\nconst one_phase = \"1 Phase\";\nconst three_phase = \"3 Phases\";\n\nconst increase_surplus_1phase = 240;\nconst decrease_surplus_1phase = -100;\nconst increase_surplus_3phase = 3 * increase_surplus_1phase;\nconst decrease_surplus_3phase = 3 * decrease_surplus_1phase;\n\nmsg.phases = msg.payload['wallbox_installation_max_allowed_phases'];\nmsg.current = msg.payload[\"wallbox_max_station_current\"];\n\nif (msg.payload[\"wallbox\"] == \"False\") { return; }\n\nif ((msg.payload['myhour'] < 5\n    // && msg.payload['energy_production_today'] < 30\n    && msg.payload['e5008_batterie'] < 70)\n    || msg.payload['pauseueberschussladen'] != `idle`) {\n\n    msg.current = 16;\n    msg.phases = three_phase;\n\n} else if (msg.payload['byd_battery'] > 75 ) {\n\n    var act_current = msg.payload[\"wallbox_max_station_current\"];\n    var act_phases = msg.payload[\"wallbox_installation_max_allowed_phases\"].charAt(0);\n    var surplus = msg.payload[\"pv_power\"] - msg.payload[\"house_consumption\"];\n    msg.payload['surplus'] = surplus;\n\n    switch (act_phases) {\n        case \"1\":\n            if (act_current == 5 && surplus > 1440) {\n                msg.current = 6;\n            } else if (act_current > 5) {\n                if (surplus > increase_surplus_1phase) {\n                    msg.current = act_current + 1;\n                } else if (surplus < decrease_surplus_1phase) {\n                    msg.current = act_current - 1;\n                }\n            }\n            if (msg.current > 16) {\n                if (surplus > increase_surplus_3phase) {\n                    msg.phases = three_phase;\n                    msg.current = 6;\n                } else {\n                    msg.current = 16;\n                }\n\n            } else if (msg.current < 5) {\n                msg.current = 5;\n            }\n            break;\n        case \"3\":\n            if (surplus > increase_surplus_3phase) {\n                msg.current = act_current + 1;\n            } else if (surplus < decrease_surplus_3phase) {\n                msg.current = act_current - 1;\n            }\n            if (msg.current > 16) {\n                msg.current = 16;\n            } else if (msg.current <= 5) {\n                msg.phases = one_phase;\n                msg.current = 16;\n            }\n            break;\n\n    }\n}\nreturn msg;\nif (msg.phases != msg.payload['wallbox_installation_max_allowed_phases'] ||\n    msg.current != msg.payload[\"wallbox_max_station_current\"]) {\n    return msg;\n}\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "\n",
+        "finalize": "",
+        "libs": [],
+        "x": 1090,
+        "y": 480,
+        "wires": [
+            [
+                "7491642cce24422b",
+                "fd1a661c3a33aee5"
+            ]
+        ]
+    },
+    {
+        "id": "52f857e43a0cc2e3",
+        "type": "join",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "mode": "custom",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": true,
+        "accumulate": false,
+        "timeout": "",
+        "count": "10",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 810,
+        "y": 380,
+        "wires": [
+            [
+                "ee3da77a72a356c6",
+                "c0aa824314bb9762"
+            ]
+        ]
+    },
+    {
+        "id": "7491642cce24422b",
+        "type": "debug",
+        "z": "46c62b3f0c6015d5",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1320,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "ee3da77a72a356c6",
+        "type": "debug",
+        "z": "46c62b3f0c6015d5",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1320,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "ed7d39a3d8f653aa",
+        "type": "simpletime",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "mydate": false,
+        "myymd": false,
+        "myyear": false,
+        "mymonth": false,
+        "mymonthn": false,
+        "mymonthf": false,
+        "mydom": false,
+        "mydoy": false,
+        "myday": false,
+        "mydayf": false,
+        "myhourpm": false,
+        "myhour": true,
+        "mytime": false,
+        "mytimes": false,
+        "myminute": false,
+        "myminutes": false,
+        "mysecond": false,
+        "mymillis": false,
+        "myepoch": false,
+        "myrawdate": false,
+        "mypm": false,
+        "mysqldt": false,
+        "x": 330,
+        "y": 160,
+        "wires": [
+            [
+                "f35b0234aadf8c5d"
+            ]
+        ]
+    },
+    {
+        "id": "f35b0234aadf8c5d",
+        "type": "change",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "myhour",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "myhour",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 160,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "d48c439a69ccb8dd",
+        "type": "api-current-state",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "server": "ba598030.2de82",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "entity_id": "select.alfen_modbus_usable_phases1",
+        "state_type": "str",
+        "blockInputOverrides": true,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "wallbox_installation_max_allowed_phases",
+                "valueType": "str"
+            }
+        ],
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "override_topic": false,
+        "state_location": "payload",
+        "override_payload": "msg",
+        "entity_location": "data",
+        "override_data": "msg",
+        "x": 460,
+        "y": 580,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "bfd99bbb7eeb0b56",
+        "type": "inject",
+        "z": "46c62b3f0c6015d5",
+        "name": "Switch to 3Phase (exp 6/3)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "{\"byd_battery\":90,\"myhour\":\"12\",\"energy_production_today\":\"1000\",\"wallbox_max_station_current\":16,\"pauseueberschussladen\":\"idle\",\"wallbox\":\"True\",\"pv_power\":2500,\"house_consumption\":0,\"wallbox_installation_max_allowed_phases\":\"1 Phase\"}",
+        "payloadType": "json",
+        "x": 710,
+        "y": 740,
+        "wires": [
+            [
+                "c0aa824314bb9762"
+            ]
+        ]
+    },
+    {
+        "id": "f742c6fcf07ddef0",
+        "type": "inject",
+        "z": "46c62b3f0c6015d5",
+        "name": "Switch to 1Phase (exp16/1)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "12",
+        "topic": "",
+        "payload": "{\"byd_battery\":90,\"myhour\":\"12\",\"energy_production_today\":\"1000\",\"wallbox_max_station_current\":5,\"pauseueberschussladen\":\"idle\",\"wallbox\":\"True\",\"pv_power\":0,\"house_consumption\":500,\"wallbox_installation_max_allowed_phases\":\"3 Phases\"}",
+        "payloadType": "json",
+        "x": 720,
+        "y": 780,
+        "wires": [
+            [
+                "c0aa824314bb9762"
+            ]
+        ]
+    },
+    {
+        "id": "047f21929329851c",
+        "type": "inject",
+        "z": "46c62b3f0c6015d5",
+        "name": "Fall below 5/1 (exp5/1)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "{  \"byd_battery\":90,   \"wallbox\": \"True\",     \"pauseueberschussladen\": \"idle\",     \"myhour\": \"12\",     \"energy_production_today\": \"1000\",     \"wallbox_max_station_current\": 5,     \"wallbox_installation_max_allowed_phases\": \"1 Phase\",     \"pv_power\": 0,     \"house_consumption\": 500 }",
+        "payloadType": "json",
+        "x": 700,
+        "y": 820,
+        "wires": [
+            [
+                "c0aa824314bb9762"
+            ]
+        ]
+    },
+    {
+        "id": "65edf4cb660a5bc5",
+        "type": "inject",
+        "z": "46c62b3f0c6015d5",
+        "name": "Rise above 16/3 (exp16/3)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "12",
+        "topic": "",
+        "payload": "{\"byd_battery\":90,\"myhour\":\"12\",\"energy_production_today\":\"1000\",\"wallbox_max_station_current\":16,\"pauseueberschussladen\":\"idle\",\"wallbox\":\"True\",\"pv_power\":250,\"house_consumption\":0,\"wallbox_installation_max_allowed_phases\":\"3 Phases\"}",
+        "payloadType": "json",
+        "x": 710,
+        "y": 860,
+        "wires": [
+            [
+                "c0aa824314bb9762"
+            ]
+        ]
+    },
+    {
+        "id": "fd1a661c3a33aee5",
+        "type": "function",
+        "z": "46c62b3f0c6015d5",
+        "name": "function 2",
+        "func": "if (msg.phases != msg.payload['wallbox_installation_max_allowed_phases'] ||\n    msg.current != msg.payload[\"wallbox_max_station_current\"]) {\n    return msg;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 600,
+        "wires": [
+            [
+                "c095262f1e7a1807",
+                "7aa32819bb79adeb",
+                "d930d5bf07d9d6d4"
+            ]
+        ]
+    },
+    {
+        "id": "7aa32819bb79adeb",
+        "type": "debug",
+        "z": "46c62b3f0c6015d5",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1320,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "9a4e295bab1d0a65",
+        "type": "inject",
+        "z": "46c62b3f0c6015d5",
+        "name": "Not connected (exp initial)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"byd_battery\":90,\"myhour\":\"12\",\"energy_production_today\":\"1000\",\"wallbox_max_station_current\":17,\"pauseueberschussladen\":\"idle\",\"wallbox\":\"False\",\"pv_power\":250,\"house_consumption\":0,\"wallbox_installation_max_allowed_phases\":\"2 Phases\"}",
+        "payloadType": "json",
+        "x": 710,
+        "y": 900,
+        "wires": [
+            [
+                "c0aa824314bb9762"
+            ]
+        ]
+    },
+    {
+        "id": "bafcfd7ff487d8bd",
+        "type": "inject",
+        "z": "46c62b3f0c6015d5",
+        "name": "Nighttime to much production (exp initial)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"byd_battery\":90,\"myhour\":\"0\",\"energy_production_today\":\"1000\",\"wallbox_max_station_current\":17,\"pauseueberschussladen\":\"idle\",\"wallbox\":\"True\",\"pv_power\":250,\"house_consumption\":0,\"wallbox_installation_max_allowed_phases\":\"2 Phases\"}",
+        "payloadType": "json",
+        "x": 760,
+        "y": 940,
+        "wires": [
+            [
+                "c0aa824314bb9762"
+            ]
+        ]
+    },
+    {
+        "id": "d930d5bf07d9d6d4",
+        "type": "api-call-service",
+        "z": "46c62b3f0c6015d5",
+        "name": "Set  Installation Max.Allowed Phases",
+        "server": "ba598030.2de82",
+        "version": 7,
+        "debugenabled": false,
+        "action": "select.select_option",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [],
+        "entityId": [
+            "select.alfen_modbus_usable_phases1"
+        ],
+        "labelId": [],
+        "data": "{ \"option\": msg.phases }",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": true,
+        "domain": "select",
+        "service": "select_option",
+        "x": 1390,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fcbe2ddce8c940e7",
+        "type": "api-current-state",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "server": "ba598030.2de82",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "entity_id": "sensor.e5008_batterie",
+        "state_type": "str",
+        "blockInputOverrides": true,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "string",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "e5008_batterie",
+                "valueType": "str"
+            }
+        ],
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "override_topic": false,
+        "state_location": "payload",
+        "override_payload": "msg",
+        "entity_location": "data",
+        "override_data": "msg",
+        "x": 410,
+        "y": 640,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "a7450b46c40b0317",
+        "type": "api-current-state",
+        "z": "46c62b3f0c6015d5",
+        "name": "",
+        "server": "ba598030.2de82",
+        "version": 3,
+        "outputs": 1,
+        "halt_if": "",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "entity_id": "sensor.battery_state_of_charge",
+        "state_type": "str",
+        "blockInputOverrides": true,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "number",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entity"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "byd_battery",
+                "valueType": "str"
+            }
+        ],
+        "for": "0",
+        "forType": "num",
+        "forUnits": "minutes",
+        "override_topic": false,
+        "state_location": "payload",
+        "override_payload": "msg",
+        "entity_location": "data",
+        "override_data": "msg",
+        "x": 440,
+        "y": 700,
+        "wires": [
+            [
+                "52f857e43a0cc2e3"
+            ]
+        ]
+    },
+    {
+        "id": "ba598030.2de82",
+        "type": "server",
+        "name": "Home Assistant",
+        "addon": true
+    },
+    {
+        "id": "ca9d67512505d9e3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-home-assistant-websocket": "0.80.3",
+            "node-red-contrib-simpletime": "3.1.0"
+        }
+    }
+]
